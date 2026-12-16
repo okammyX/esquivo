@@ -1,13 +1,28 @@
 local Players = game:GetService("Players")
-local UserInputService = game:GetService("UserInputService")
 local LocalPlayer = Players.LocalPlayer
+local CoreGui = game:GetService("CoreGui")
 
 local fugirLigado = false
 
-UserInputService.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.Touch then
-        fugirLigado = not fugirLigado
-        print("Fugir automatico:", fugirLigado)
+-- CRIAR O BOTÃO NA TELA
+local Botao = Instance.new("TextButton")
+Botao.Parent = CoreGui
+Botao.Size = UDim2.new(0, 150, 0, 60)
+Botao.Position = UDim2.new(0.05, 0, 0.7, 0)
+Botao.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+Botao.Text = "OFF"
+Botao.TextColor3 = Color3.fromRGB(255, 255, 255)
+Botao.Font = Enum.Font.GothamBold
+Botao.TextSize = 22
+
+Botao.MouseButton1Down:Connect(function()
+    fugirLigado = not fugirLigado
+    if fugirLigado then
+        Botao.Text = "ON"
+        Botao.BackgroundColor3 = Color3.fromRGB(0, 180, 0)
+    else
+        Botao.Text = "OFF"
+        Botao.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
     end
 end)
 
